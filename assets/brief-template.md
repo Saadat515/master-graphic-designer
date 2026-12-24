@@ -13,6 +13,14 @@ Hook line first, closing line last. Mark the lines that become on-screen typogra
 - 0 to 5s: subject, framing, camera, text.
 - Continue in time order. One subject per shot.
 
+## Numbers (fill every one; no qualitative-only brief)
+- Canvas: ___x___ px, ___ fps, ___ s total
+- Grid: ___ columns, margin ___ px, gutter ___ px
+- Type: headline ___ px / weight ___, body ___ px, tracking ___, leading ___
+- Palette: hex + share % + role (background/support/accent) + contrast vs background
+- Tempo: ___ BPM or beat = ___ frames; entrance ___ frames, stagger ___ frames, hold ___ frames
+- Safe zones: top ___ px, bottom ___ px
+
 ## Visual recipe
 Palette with hex values from the palette script, two fonts maximum, accent color, grain and texture, negative-space rule.
 

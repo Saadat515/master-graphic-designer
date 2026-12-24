@@ -7,6 +7,8 @@ description: Analyze and reverse-engineer any edit, reel, poster or graphic work
 
 ## Read the work before judging it
 
+- Scripts live beside this file in `scripts/` and resolve relative to the skill folder; run them from there (or by their full path).
+
 - Identify what the user sent first. Name the creator, format, duration or dimensions, platform and stated purpose from the caption or file before analyzing style.
 
 - Gather the evidence the analysis needs. For a reel or video, get the transcript, on-screen text, thumbnail or frames and shot order. For a poster or graphic, read the image itself at full size.
@@ -21,7 +23,7 @@ description: Analyze and reverse-engineer any edit, reel, poster or graphic work
 
 - Run the palette script on every still, poster or key frame before describing color. Use `python3 scripts/palette.py <image> 6` and report the measured hex values, shares, dimensions, brightness and saturation.
 
-- Treat the script output as evidence and your reading as interpretation. When they disagree, trust the measurement and explain the difference, such as a small accent color carrying more weight than its share.
+- Treat the script output as evidence and your reading as interpretation. Measurement has limits: downscaling and quantization average small details, shares are approximate, and a thin accent can shrink or shift. When measurement and reading disagree, say which is evidence and which is interpretation, and check the accent candidates the script reports before naming the palette.
 
 - Read [style taxonomy](references/style-taxonomy.md) before naming a style, and [audience psychology](references/audience-psychology.md) before judging the hook or persuasion arc.
 
@@ -63,11 +65,15 @@ description: Analyze and reverse-engineer any edit, reel, poster or graphic work
 
 - Specify the recipe. Give palette, type scale, spacing rules, animation timing and easing character, transition types, sound layers and B-roll sourcing options, marking stock, AI generated and hand-built parts.
 
-- Adapt, do not copy. Translate the structure to the user's niche, such as Dubai real estate, motion graphics, map animation or a spec spot, with a new topic, hook and ending that keep the grammar and drop the original surface.
+- Adapt, do not copy. Translate the structure to the user's niche, such as the user's own niche (real estate, motion graphics, map animation or a spec spot), with a new topic, hook and ending that keep the grammar and drop the original surface.
 
 - Flag rights and cost limits. Note watermark, licence and commercial-use limits on free AI or stock output, and what changes when the piece is for a client or paid publication.
 
 - End with the next build step. Offer the smallest first version the user can make, its duration or format, and what to test before polishing.
 
-## Available connectors
+## Boundaries and evidence
 
+- This skill analyzes and briefs; it does not bypass the storyboard-first gate. Before producing an edit, the palette and storyboard go through storyboard-first approval.
+- Sound, speech and on-screen text need their own evidence: transcribe speech, read on-screen text (OCR or frames), and note music/ambience from listening or metadata. Anything not checked is labeled "not checked" in the brief, never presented at the same level as measured color.
+- Persian/Arabic work: right-to-left layout, Vazirmatn or a Persian-complete font, whole-word highlight (letter animation breaks joining), ZWNJ preserved, mixed Persian/Latin numerals checked, and type sizes tested on a phone.
+- Named styles are specified with numbers (grid columns/margins, type sizes, tempo in BPM or frames) in references/motion-reel-styles.md; when two style lineages overlap, name the deciding trait that eliminates one.
