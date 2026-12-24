@@ -30,5 +30,8 @@ Pacing, transition types, text animation, easing character, sound layers, music 
 ## Sourcing and rights
 Mark each asset stock, AI generated or hand-built. Note watermark and licence limits for client or commercial use.
 
+## Engine handoff (when a render engine builds it)
+Engine name, canvas/fps/duration, fonts by exact name + text direction, palette hex + role, locked storyboard version. Engine input is the locked storyboard + this brief only.
+
 ## First build step
 The smallest version to make first, and what to test before polishing.

@@ -77,3 +77,9 @@ description: Analyze and reverse-engineer any edit, reel, poster or graphic work
 - Sound, speech and on-screen text need their own evidence: transcribe speech, read on-screen text (OCR or frames), and note music/ambience from listening or metadata. Anything not checked is labeled "not checked" in the brief, never presented at the same level as measured color.
 - Persian/Arabic work: right-to-left layout, Vazirmatn or a Persian-complete font, whole-word highlight (letter animation breaks joining), ZWNJ preserved, mixed Persian/Latin numerals checked, and type sizes tested on a phone.
 - Named styles are specified with numbers (grid columns/margins, type sizes, tempo in BPM or frames) in references/motion-reel-styles.md; when two style lineages overlap, name the deciding trait that eliminates one.
+
+## Hand the brief to a render engine
+
+- When a render engine (Remotion, After Effects via ae-handoff, or similar) will build the piece, end the brief with an engine handoff block: engine name, canvas/fps/duration, fonts by exact name with text direction (RTL/LTR), palette hex + role, and the locked storyboard version it must build from.
+- The engine's only input is the locked storyboard plus this numeric brief; it never invents shots, palette or type. Any change goes back through storyboard-first approval and bumps the locked version.
+- Delivery from the engine is never a flat video alone: preview render plus the editable project/manifest and sound cue sheet, with final sound done by hand.
