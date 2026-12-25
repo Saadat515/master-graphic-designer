@@ -1,0 +1,393 @@
+{
+  "$id": "master-graphic-designer/brief/1.0.0",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Versioned machine-readable brief: the single numeric input contract for storyboard-first (approval panels, safe-frame/face overlays) and the render adapter/engine (shots, boxes, timings). Coordinates are normalized fractions of canvas (0..1), origin top-left. Consumers reject an unknown major schema_version. Validate with scripts/brief_validate.py (schema shape plus mode-decision, verbatim-copy attestation, safe-zone template, face-overlap and timing checks).",
+  "properties": {
+    "canvas": {
+      "properties": {
+        "duration_frames": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "fps": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "height": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "width": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "fps"
+      ],
+      "type": "object"
+    },
+    "engine_handoff": {
+      "properties": {
+        "engine": {
+          "type": "string"
+        },
+        "locked_storyboard_version": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "face_padding_frac": {
+      "default": 0.06,
+      "description": "Face-box expansion as fraction of canvas width.",
+      "type": "number"
+    },
+    "mode": {
+      "description": "language = extract design language, original execution. frame-accurate = measured shot structure applied to user footage.",
+      "enum": [
+        "language",
+        "frame-accurate"
+      ],
+      "type": "string"
+    },
+    "mode_decision": {
+      "description": "Recorded mode choice: the model recommends, the user decides.",
+      "properties": {
+        "chosen_by": {
+          "const": "user",
+          "type": "string"
+        },
+        "decided_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        },
+        "recommended": {
+          "enum": [
+            "language",
+            "frame-accurate"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "recommended",
+        "chosen_by",
+        "decided_at"
+      ],
+      "type": "object"
+    },
+    "mode_rationale": {
+      "type": "string"
+    },
+    "palette": {
+      "items": {
+        "properties": {
+          "hex": {
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "share": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "hex",
+          "share",
+          "role"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "platform": {
+      "enum": [
+        "instagram",
+        "tiktok",
+        "both",
+        "none"
+      ],
+      "type": "string"
+    },
+    "reference": {
+      "properties": {
+        "coherent_language": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rights_attestation": {
+      "description": "Frame-accurate mode copies structure/timing only. All flags must be false; required in frame-accurate mode.",
+      "properties": {
+        "verbatim_assets_copied": {
+          "const": false,
+          "type": "boolean"
+        },
+        "verbatim_logos_copied": {
+          "const": false,
+          "type": "boolean"
+        },
+        "verbatim_music_copied": {
+          "const": false,
+          "type": "boolean"
+        },
+        "verbatim_text_copied": {
+          "const": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "verbatim_assets_copied",
+        "verbatim_text_copied",
+        "verbatim_logos_copied",
+        "verbatim_music_copied"
+      ],
+      "type": "object"
+    },
+    "safe_zone": {
+      "description": "Insets in canvas pixels plus the template identity. Defaults for 1080x1920 in references/reference-modes-safe-zones.md.",
+      "properties": {
+        "bottom": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "left": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "right": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "template_id": {
+          "description": "e.g. ig-tt-union-1080x1920",
+          "type": "string"
+        },
+        "template_version": {
+          "description": "Safe-zone template version, e.g. 1.0.0",
+          "type": "string"
+        },
+        "top": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "verified_date": {
+          "description": "Date insets were last checked against the live platform UI.",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "top",
+        "bottom",
+        "left",
+        "right",
+        "template_id",
+        "template_version",
+        "verified_date"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "description": "Brief schema version. Unknown major versions must be rejected by consumers, not guessed.",
+      "type": "string"
+    },
+    "shots": {
+      "items": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "elements": {
+            "items": {
+              "properties": {
+                "behind_subject": {
+                  "description": "Deliberate behind-subject typography, occluded by cutout; user-approved exception to the face rule.",
+                  "type": "boolean"
+                },
+                "box": {
+                  "properties": {
+                    "h": {
+                      "type": "number"
+                    },
+                    "w": {
+                      "type": "number"
+                    },
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "w",
+                    "h"
+                  ],
+                  "type": "object"
+                },
+                "entrance": {
+                  "properties": {
+                    "duration_frames": {
+                      "type": "integer"
+                    },
+                    "easing": {
+                      "type": "string"
+                    },
+                    "start_offset_frames": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "font_size_frac": {
+                  "description": "Font size as fraction of canvas height (frame-accurate measurement).",
+                  "type": "number"
+                },
+                "kind": {
+                  "enum": [
+                    "text",
+                    "graphic",
+                    "logo",
+                    "caption"
+                  ],
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "box"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "end_frame": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "face_box": {
+            "description": "Normalized {x,y,w,h} of the subject face this shot, or null. Text/element boxes must not intersect it expanded by face_padding.",
+            "properties": {
+              "h": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "w",
+              "h"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "face_box_source": {
+            "description": "Provenance of face_box. The box is visible and manually correctable on the storyboard; a correction writes back here as manually-corrected and the brief re-validates before lock. Required whenever face_box is present.",
+            "enum": [
+              "detected",
+              "manual",
+              "manually-corrected",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "reference_shot": {
+            "description": "Frame-accurate mode: which measured reference shot this maps to.",
+            "type": "string"
+          },
+          "start_frame": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "start_frame",
+          "end_frame"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "title": {
+      "type": "string"
+    },
+    "typography": {
+      "properties": {
+        "body_px": {
+          "type": "number"
+        },
+        "direction": {
+          "enum": [
+            "ltr",
+            "rtl"
+          ],
+          "type": "string"
+        },
+        "fonts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "headline_px": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "title",
+    "mode",
+    "mode_decision",
+    "canvas",
+    "platform",
+    "safe_zone",
+    "palette",
+    "shots"
+  ],
+  "title": "master_graphic_designer brief (schema 1.0.0)",
+  "type": "object"
+}

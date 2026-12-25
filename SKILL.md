@@ -1,6 +1,6 @@
 ---
 name: master-graphic-designer
-description: Analyze and reverse-engineer any edit, reel, poster or graphic work, naming its design style, visual system, editing grammar and audience psychology, then build a motion reel from a named style, a text script or a reference video. Use whenever analyzing design or video, or building a reel in a named style such as Swiss, Bauhaus, brutalist or minimal luxury.
+description: "Analyze and reverse-engineer any edit, reel, poster or graphic work, naming its design style, visual system, editing grammar and audience psychology, then build a motion reel from a named style, a text script or a reference video. With a reference reel, ask language mode (extract design language, original execution) vs frame-accurate mode (measured shot structure on user footage), apply Instagram/TikTok safe zones and a face no-go zone, and emit a validated machine-readable brief JSON. Use whenever analyzing design or video, or building a reel in a named style such as Swiss, Bauhaus, brutalist or minimal luxury."
 ---
 
 # Master Graphic Designer
@@ -26,6 +26,19 @@ description: Analyze and reverse-engineer any edit, reel, poster or graphic work
 - Treat the script output as evidence and your reading as interpretation. Measurement has limits: downscaling and quantization average small details, shares are approximate, and a thin accent can shrink or shift. When measurement and reading disagree, say which is evidence and which is interpretation, and check the accent candidates the script reports before naming the palette.
 
 - Read [style taxonomy](references/style-taxonomy.md) before naming a style, and [audience psychology](references/audience-psychology.md) before judging the hook or persuasion arc.
+
+## Choose the reference mode first (language vs frame-accurate)
+
+- When a reference reel/video is supplied, ask the user which mode they want before writing the brief or storyboard, and recommend one with evidence. Read [reference modes, safe zones, face zone](references/reference-modes-safe-zones.md) for the full contract. If the user already stated the mode, do not re-ask.
+- **Language mode**: the reference has a coherent, original design language — extract its system (palette logic, type, grid, motion grammar, rhythm) and execute it originally on the user's content. Sibling, never twin.
+- **Frame-accurate mode**: the reference mixes unrelated styles (typical mass-produced Instagram/TikTok motion) or the user wants the closest possible rebuild — measure every shot numerically (cut frames, text box position/size, font size fraction, entrance frames and easing, transitions, beat cues), map reference shots onto the user's raw footage, and verify against tolerance (cuts ±2 frames, text centers ±2% of canvas, size ±5%) with a side-by-side contact sheet. Structure and timing transfer; nothing verbatim does — never copy the reference's footage, images, on-screen text or wording, logos, captions, or music, even when rebuilding frame-accurately. The brief attests this in `rights_attestation` (all four `verbatim_*_copied` flags false); frame-accurate briefs without the attestation fail validation.
+- Record the decision in the brief: `mode`, `mode_rationale`, and `mode_decision` (`recommended`, `chosen_by: "user"`, `decided_at`). The choice is the user's; the recommendation only saves them a guess. A brief whose mode was picked silently by the model is invalid.
+
+## Safe zones and the face no-go zone
+
+- Vertical Instagram/TikTok output: important text/elements live only in the safe center — clear of the top ID/search zone, the right like/comment/share rail, and the bottom caption/music zone. Default union insets on 1080×1920: top 260, bottom 500, left 64, right 200 px (per-platform values and scaling in the reference above; verify against current app UI, platforms change it).
+- When a subject faces the camera, the face is a no-go zone: detect face/eye line per shot (locally; never upload client footage for detection without explicit approval), expand the box ~6% of canvas width, and keep text/elements off it — around the subject, never over the face. Sole exception: user-approved behind-subject typography occluded by the subject cutout, marked per shot in the brief.
+- Storyboard preview panels show both overlays — safe frame and face box — so placement is approved with constraints visible; a preview violating either fails the storyboard gate and is fixed before production. The face box is visible and manually correctable on the board: if detection is off, the user (or editor) drags/edits it, the corrected box is written back to the brief with `face_box_source: "manually-corrected"`, and the brief is re-validated before lock. Record which safe-zone template was used — `safe_zone.template_id`, `template_version`, and `verified_date` (the date the insets were last checked against the live app UI) — so a stale template is visible, not silent.
 
 ## Name the style and the system
 
@@ -65,7 +78,8 @@ description: Analyze and reverse-engineer any edit, reel, poster or graphic work
 
 - Specify the recipe. Give palette, type scale, spacing rules, animation timing and easing character, transition types, sound layers and B-roll sourcing options, marking stock, AI generated and hand-built parts.
 
-- Adapt, do not copy. Translate the structure to the user's niche, such as the user's own niche (real estate, motion graphics, map animation or a spec spot), with a new topic, hook and ending that keep the grammar and drop the original surface.
+- Adapt, do not copy — in language mode. Translate the structure to the user's niche, such as the user's own niche (real estate, motion graphics, map animation or a spec spot), with a new topic, hook and ending that keep the grammar and drop the original surface. In frame-accurate mode the measured structure and timing transfer to the user's own footage/content; surface assets still never lift.
+- Emit the brief as machine-readable JSON alongside the prose brief, following [assets/brief.schema.json](assets/brief.schema.json) (see [assets/brief-example.json](assets/brief-example.json)): The schema is versioned (`schema_version: "1.0.0"`, `assets/brief.schema.json`); this JSON is the single input contract for both storyboard-first (panels, safe-frame/face overlays, approval) and the render adapter/engine (shots, boxes, timings) — neither re-derives numbers from the prose brief. Consumers reject an unknown major schema version instead of guessing. Fields: schema version, mode decision, canvas, platform, safe-zone insets with template id/version/verified date, measured palette, typography, and per-shot frames, reference-shot mapping (frame-accurate), face box + source, and element boxes in normalized coordinates. Validate with `python3 scripts/brief_validate.py <brief.json>` — it fails unknown schema majors, unrecorded mode decisions, missing verbatim-copy attestation (frame-accurate), safe zones without template version/verified date, face boxes without a source, palette shares off ~100, overlapping shots, elements outside the safe rect, and elements intersecting the expanded face box. A brief that fails validation does not go to storyboard or render.
 
 - Flag rights and cost limits. Note watermark, licence and commercial-use limits on free AI or stock output, and what changes when the piece is for a client or paid publication.
 

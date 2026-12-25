@@ -13,10 +13,12 @@
 - Psychology: scroll stopper, persuasion arc, retention design, share trigger.
 
 ## Reverse-engineer into a build
-- Shot list with time ranges, framing, camera, text and motion per shot.
+- First choose the reference mode with the user (see reference-modes-safe-zones.md): language mode for a coherent original design language, frame-accurate mode for mixed-style Instagram/TikTok references or a closest-possible rebuild. Recommend one with evidence; user decides and the decision is recorded in the brief (`mode_decision`).
+- Shot list with time ranges, framing, camera, text and motion per shot. Frame-accurate mode: frame numbers, normalized text boxes, font-size fractions, entrance frames/easing per element, and a reference-shot → user-footage mapping table.
 - Recipe: palette hex values, fonts, spacing rules, easing curves, stagger offsets, sound layers.
 - Mark each asset stock, AI generated or hand-built, with licence limits.
-- Adapt, do not copy: keep the grammar, change topic, hook, surface and ending.
+- Language mode: adapt, do not copy — keep the grammar, change topic, hook, surface and ending. Frame-accurate mode: measured structure/timing transfers to the user's own footage and wording; reference assets, text/wording, logos, captions and music never copy verbatim (rights attestation in the brief JSON).
+- Apply platform safe zones (top ID/search, right like/comment rail, bottom caption/music) and the face no-go zone; storyboard previews show safe-frame and face-box overlays (face box manually correctable on the board, corrections write back and re-validate). Record the safe-zone template id/version/verified date. Emit the versioned brief JSON (assets/brief.schema.json — the input contract for storyboard-first and the render adapter) and pass scripts/brief_validate.py before storyboard/render.
 - End with the smallest first build and what to test before polishing.
 
 ## Building from a named style or a text script

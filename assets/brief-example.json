@@ -1,0 +1,134 @@
+{
+  "canvas": {
+    "duration_frames": 300,
+    "fps": 30,
+    "height": 1920,
+    "width": 1080
+  },
+  "engine_handoff": {
+    "engine": "remotion",
+    "locked_storyboard_version": "v1"
+  },
+  "face_padding_frac": 0.06,
+  "mode": "frame-accurate",
+  "mode_decision": {
+    "chosen_by": "user",
+    "decided_at": "2026-12-25",
+    "recommended": "frame-accurate"
+  },
+  "mode_rationale": "Reference mixes three unrelated styles (kinetic type, UGC caption, product card); no coherent language to extract, so measured structure transfers to user footage.",
+  "palette": [
+    {
+      "hex": "#111111",
+      "role": "background",
+      "share": 60
+    },
+    {
+      "hex": "#F4F1EA",
+      "role": "support",
+      "share": 32
+    },
+    {
+      "hex": "#DA291C",
+      "role": "accent",
+      "share": 8
+    }
+  ],
+  "platform": "both",
+  "reference": {
+    "coherent_language": false,
+    "notes": "Mixed Instagram motion styles.",
+    "source": "user-supplied reference reel"
+  },
+  "rights_attestation": {
+    "verbatim_assets_copied": false,
+    "verbatim_logos_copied": false,
+    "verbatim_music_copied": false,
+    "verbatim_text_copied": false
+  },
+  "safe_zone": {
+    "bottom": 500,
+    "left": 64,
+    "right": 200,
+    "template_id": "ig-tt-union-1080x1920",
+    "template_version": "1.0.0",
+    "top": 260,
+    "verified_date": "2026-12-25"
+  },
+  "schema_version": "1.0.0",
+  "shots": [
+    {
+      "description": "Subject to camera, hook headline above head inside safe zone.",
+      "elements": [
+        {
+          "box": {
+            "h": 0.07,
+            "w": 0.65,
+            "x": 0.1,
+            "y": 0.16
+          },
+          "entrance": {
+            "duration_frames": 12,
+            "easing": "ease-out",
+            "start_offset_frames": 4
+          },
+          "font_size_frac": 0.05,
+          "kind": "text",
+          "text": "Hook line"
+        }
+      ],
+      "end_frame": 90,
+      "face_box": {
+        "h": 0.18,
+        "w": 0.3,
+        "x": 0.35,
+        "y": 0.3
+      },
+      "face_box_source": "detected",
+      "id": "hook",
+      "reference_shot": "ref-01",
+      "start_frame": 0
+    },
+    {
+      "description": "Caption band above bottom inset, clear of face and right rail.",
+      "elements": [
+        {
+          "box": {
+            "h": 0.06,
+            "w": 0.65,
+            "x": 0.1,
+            "y": 0.62
+          },
+          "entrance": {
+            "duration_frames": 8,
+            "easing": "ease-out",
+            "start_offset_frames": 0
+          },
+          "font_size_frac": 0.028,
+          "kind": "caption",
+          "text": "Caption line"
+        }
+      ],
+      "end_frame": 300,
+      "face_box": {
+        "h": 0.18,
+        "w": 0.3,
+        "x": 0.35,
+        "y": 0.28
+      },
+      "face_box_source": "manually-corrected",
+      "id": "point",
+      "reference_shot": "ref-02",
+      "start_frame": 90
+    }
+  ],
+  "title": "Example brief \u2014 talking-head reel, frame-accurate mode",
+  "typography": {
+    "body_px": 48,
+    "direction": "rtl",
+    "fonts": [
+      "Vazirmatn"
+    ],
+    "headline_px": 96
+  }
+}
